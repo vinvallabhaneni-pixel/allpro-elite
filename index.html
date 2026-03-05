@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AllPro Elite — Private Care, Exceptionally Vetted</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F7F4EF;
+      --ink: #1A1714;
+      --gold: #B89A6A;
+      --gold-light: #D4B896;
+      --muted: #7A7268;
+      --border: rgba(184,154,106,0.25);
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(247,244,239,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--gold); }
+
+    nav a.nav-cta {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      padding: 10px 24px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    nav a.nav-cta:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 60px 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -5%;
+      width: 55vw; height: 110vh;
+      background: radial-gradient(ellipse at 70% 40%, rgba(184,154,106,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      animation: fadeUp 0.9s 0.2s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 7vw, 7rem);
+      font-weight: 300;
+      line-height: 1.05;
+      max-width: 760px;
+      color: var(--ink);
+      animation: fadeUp 0.9s 0.35s ease both;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 32px;
+      max-width: 480px;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      animation: fadeUp 0.9s 0.5s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 52px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      animation: fadeUp 0.9s 0.65s ease both;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 18px 44px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .hero-rule {
+      position: absolute;
+      bottom: 60px; left: 60px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp 0.9s 0.8s ease both;
+    }
+
+    .hero-rule::before {
+      content: '';
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── DIVIDER ── */
+    .gold-line {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+
+    /* ── WHAT WE DO ── */
+    .what {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .what-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .what h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.15;
+    }
+
+    .what h2 em { font-style: italic; color: var(--gold); }
+
+    .what-right p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding: 100px 60px;
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .services-header .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .services-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(184,154,106,0.2);
+    }
+
+    .service-card {
+      background: var(--ink);
+      padding: 48px 36px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { background: #221F1B; }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: rgba(184,154,106,0.25);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 14px;
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: rgba(247,244,239,0.55);
+      line-height: 1.8;
+    }
+
+    /* ── PROCESS ── */
+    .process {
+      padding: 120px 60px;
+      border-top: 1px solid var(--border);
+    }
+
+    .process-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .process-header .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .process-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 300;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .step {
+      text-align: center;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '—';
+      position: absolute;
+      right: -24px;
+      top: 22px;
+      color: var(--gold-light);
+      font-size: 1.2rem;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── PROMISE ── */
+    .promise {
+      padding: 100px 60px;
+      background: linear-gradient(135deg, #1A1714 0%, #2A2520 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promise::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(184,154,106,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .promise blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    .promise blockquote span { color: var(--gold); }
+
+    .promise-sub {
+      margin-top: 32px;
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(247,244,239,0.4);
+    }
+
+    /* ── FORM ── */
+    .form-section {
+      padding: 120px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-left .label {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .form-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 28px;
+    }
+
+    .form-left p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .form-detail {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 36px;
+      padding-top: 36px;
+      border-top: 1px solid var(--border);
+    }
+
+    .form-detail::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(26,23,20,0.25);
+      padding: 12px 0;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .field select {
+      appearance: none;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B89A6A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+    }
+
+    .field textarea { resize: vertical; min-height: 100px; }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(26,23,20,0.3); }
+
+    .submit-btn {
+      margin-top: 12px;
+      background: var(--ink);
+      color: var(--cream);
+      padding: 18px 44px;
+      font-family: 'Tenor Sans', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+    }
+
+    .submit-btn:hover {
+      background: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .form-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SUCCESS MSG ── */
+    .success-msg {
+      display: none;
+      padding: 24px 32px;
+      border: 1px solid var(--gold);
+      background: rgba(184,154,106,0.06);
+      text-align: center;
+    }
+
+    .success-msg.visible { display: block; }
+
+    .success-msg p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 48px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer .logo { font-size: 1.1rem; }
+
+    footer p {
+      font-size: 0.72rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 28px; }
+      .hero { padding: 120px 28px 80px; }
+      .what, .form-section { grid-template-columns: 1fr; gap: 48px; padding: 80px 28px; }
+      .services { padding: 80px 28px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .process { padding: 80px 28px; }
+      .process-steps { grid-template-columns: 1fr; gap: 40px; }
+      .step:not(:last-child)::after { display: none; }
+      .promise { padding: 80px 28px; }
+      footer { flex-direction: column; gap: 20px; text-align: center; padding: 40px 28px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">AllPro <span>Elite</span></div>
+  <a href="#consult" class="nav-cta">Request a Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Private Household Staffing — Redefined</p>
+  <h1>Care you can<br><em>trust completely.</em></h1>
+  <p class="hero-sub">AllPro Elite connects discerning families and individuals with rigorously vetted private nurses, nannies, companions, and personal assistants — matched to your household's exact standard.</p>
+  <div class="hero-cta">
+    <a href="#consult" class="btn-primary">Schedule a Free Consultation</a>
+  </div>
+  <div class="hero-rule">Exclusively Private. Exceptionally Vetted.</div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="what">
+  <div class="what-left reveal">
+    <p class="what-label">Our Purpose</p>
+    <h2>We work for<br>you — <em>not<br>the candidate.</em></h2>
+  </div>
+  <div class="what-right reveal">
+    <p>Finding someone you can truly trust in your home is one of the most personal decisions a family makes. Most staffing agencies represent both sides. We don't.</p>
+    <p>AllPro Elite is retained exclusively by the families and individuals we serve. Every professional we recommend has passed our rigorous multi-stage vetting process — so you never have to wonder.</p>
+    <p>We handle the complexity, discretion, and due diligence. You receive only candidates who meet your precise requirements.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="services-header reveal">
+    <p class="label">Professionals We Place</p>
+    <h2>Every discipline.<br>Every standard.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Private Nurses</h3>
+      <p>VIP-level nursing care for post-operative recovery, chronic care management, and round-the-clock medical support in the home.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Elite Nannies</h3>
+      <p>Highly qualified childcare professionals with verifiable credentials, multilingual capabilities, and exemplary references.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>Companions</h3>
+      <p>Trusted, engaging companions for elderly family members or individuals seeking consistent, high-quality personal support.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <h3>Personal Assistants</h3>
+      <p>Discreet, highly capable personal assistants to manage household logistics, scheduling, travel, and day-to-day operations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="process-header reveal">
+    <p class="label">How It Works</p>
+    <h2>A process built on<br>thoroughness and discretion.</h2>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">I</div>
+      <h3>Consultation</h3>
+      <p>We begin with a private conversation to understand your household's unique requirements, preferences, and expectations.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">II</div>
+      <h3>Vetting & Matching</h3>
+      <p>Our team conducts comprehensive background checks, credential verification, and reference reviews before presenting any candidate.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">III</div>
+      <h3>Placement & Support</h3>
+      <p>We facilitate introductions, manage placements, and remain available to ensure your complete satisfaction long after day one.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section class="promise">
+  <blockquote class="reveal">
+    "Every professional we present has earned the right to enter <span>your home.</span>"
+  </blockquote>
+  <p class="promise-sub reveal">The AllPro Elite Standard</p>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="consult">
+  <div class="form-left reveal">
+    <p class="label">Free Consultation</p>
+    <h2>Begin with a<br>private conversation.</h2>
+    <p>Share your needs with us. A member of our team will be in touch within one business day to discuss how we can best serve your household.</p>
+    <p>All enquiries are handled with complete discretion and confidentiality.</p>
+    <p class="form-detail">No obligation. No pressure. Just a conversation.</p>
+  </div>
+  <div class="form-right reveal">
+    <div id="successMsg" class="success-msg">
+      <p>Thank you. We will be in touch within one business day.</p>
+    </div>
+    <div class="contact-form" id="contactForm">
+      <div class="form-row">
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" placeholder="Alexandra" id="firstName"/>
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" placeholder="Whitmore" id="lastName"/>
+        </div>
+      </div>
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" id="email"/>
+      </div>
+      <div class="field">
+        <label>Phone (Optional)</label>
+        <input type="tel" placeholder="+1 (000) 000-0000" id="phone"/>
+      </div>
+      <div class="field">
+        <label>Type of Professional Needed</label>
+        <select id="serviceType">
+          <option value="" disabled selected>Select a category</option>
+          <option>Private Nurse</option>
+          <option>Elite Nanny</option>
+          <option>Companion</option>
+          <option>Personal Assistant</option>
+          <option>Multiple / Unsure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tell Us About Your Needs</label>
+        <textarea placeholder="Briefly describe your household's requirements, timeline, or any specific considerations..." id="message"></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit()">Request Consultation</button>
+      <p class="form-note">All enquiries are handled in strict confidence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">AllPro <span>Elite</span></div>
+  <p>© 2026 AllPro Elite. All rights reserved. Private & Confidential.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const serviceType = document.getElementById('serviceType').value;
+
+    if (!firstName || !email || !serviceType) {
+      alert('Please fill in your name, email, and the type of professional needed.');
+      return;
+    }
+
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').classList.add('visible');
+    document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+
+</body>
+</html>
